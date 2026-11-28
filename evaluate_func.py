@@ -34,3 +34,24 @@ def evaluate(y_true, y_pred, y_score=None):
     if y_score is not None:
       results["AUC"] = roc_auc_score(y_true, y_score)
     return results
+
+def MAE(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    return np.mean(np.abs(y_true - y_pred))
+
+def RMSAE(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    return np.sqrt(np.mean(np.abs(y_true - y_pred)**2))
+
+def R2(y_true, y_pred):
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    ss_res = np.sum((y_true - y_pred)**2)
+    ss_tot = np.sum((y_true - np.mean(y_true))**2)
+
+    return 1 - ss_res / ss_tot if ss_tot != 0 else np.nan
