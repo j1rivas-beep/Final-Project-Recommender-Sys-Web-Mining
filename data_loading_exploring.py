@@ -81,7 +81,11 @@ df["helpful_vote"].describe()
 df["helpful_vote"].value_counts().head(10)
 
 df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-df = df[df["timestamp"].dt.year > 2019]
+# df = df[df["timestamp"].dt.year > 2019]
+# if we filter for 2019 onward then we are only keeping the newest reviews that havent had time to get votes yet
+# changing this to grab 2014 up to a year before the newest review (before 2014 there arent many reviews and the last year hasnt had time to collect votes), i added this to the notebook too
+cutoff = df["timestamp"].max() - pd.DateOffset(years=1)
+df = df[(df["timestamp"] >= "2014-01-01") & (df["timestamp"] < cutoff)]
 
 blank_reviews = df[
     df["text"].isnull() |
