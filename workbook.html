@@ -363,7 +363,7 @@
 <body>
     <div class="notebook-container">
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-prompt input-prompt">In [4]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>from sklearn import linear_model
 import numpy
@@ -376,19 +376,19 @@ import matplotlib.pyplot as plt</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-prompt input-prompt">In [5]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Exploratory Analysis</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-prompt input-prompt">In [6]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>base_url = "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/"</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-prompt input-prompt">In [7]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>def load_data(url, n=100000):
     with requests.get(url, stream=True) as response:
@@ -402,7 +402,7 @@ import matplotlib.pyplot as plt</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-prompt input-prompt">In [8]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>def load_amazon(category, n=100000):
     df = load_data(
@@ -415,18 +415,18 @@ import matplotlib.pyplot as plt</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [6]:</div>
+            <div class="cell-prompt input-prompt">In [9]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df, df2 = load_amazon("Clothing_Shoes_and_Jewelry", n=100000)</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-prompt input-prompt">In [10]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df.iloc[0]</pre></div>
                 <div class="output-area">
                     <div class="output-wrapper">
-                        <div class="cell-prompt output-prompt">Out[7]:</div>
+                        <div class="cell-prompt output-prompt">Out[10]:</div>
                         <div class="output-content">
                             <div class="output-result"><pre>rating                                                             3.0
 title                          Arrived Damaged : liquid in hub locker!
@@ -445,14 +445,14 @@ Name: 0, dtype: object</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [8]:</div>
+            <div class="cell-prompt input-prompt">In [11]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df['review_length'] = df['text'].str.len()
 df['title_length'] = df['title'].str.len()
 df.iloc[0]</pre></div>
                 <div class="output-area">
                     <div class="output-wrapper">
-                        <div class="cell-prompt output-prompt">Out[8]:</div>
+                        <div class="cell-prompt output-prompt">Out[11]:</div>
                         <div class="output-content">
                             <div class="output-result"><pre>rating                                                             3.0
 title                          Arrived Damaged : liquid in hub locker!
@@ -473,7 +473,7 @@ Name: 0, dtype: object</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-prompt input-prompt">In [12]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>counts = df["helpful_vote"].value_counts().sort_index()
 counts = counts.reindex(range(0, 11), fill_value=0)
@@ -496,7 +496,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-prompt input-prompt">In [13]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>counts = df["helpful_vote"].value_counts().sort_index()
 counts = counts.reindex(range(1, 6), fill_value=0)
@@ -519,7 +519,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [11]:</div>
+            <div class="cell-prompt input-prompt">In [14]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Number of reviews with at least 1 helpful vote
 df["has_helpful_vote"] = (df["helpful_vote"] &gt; 0).astype(int)
@@ -544,7 +544,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-prompt input-prompt">In [15]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df["date"] = pd.to_datetime(df["timestamp"], unit="ms")
 
@@ -568,7 +568,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [13]:</div>
+            <div class="cell-prompt input-prompt">In [16]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df["date"] = pd.to_datetime(df["timestamp"], unit="ms")
 
@@ -592,7 +592,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [14]:</div>
+            <div class="cell-prompt input-prompt">In [17]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>plt.figure(figsize=(10, 5))
 
@@ -619,7 +619,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-prompt input-prompt">In [18]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df["has_helpful_vote"] = df["helpful_vote"] &gt; 0
 
@@ -645,7 +645,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [16]:</div>
+            <div class="cell-prompt input-prompt">In [19]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Number of reviews that have at least 3 helpful votes
 df['has_helpful_vote_3'] = (df['helpful_vote'] &gt;= 3).astype(int)
@@ -670,7 +670,7 @@ plt.show()</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [17]:</div>
+            <div class="cell-prompt input-prompt">In [20]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Number of reviews with at least 3 helpful votes
 df['has_helpful_vote_3'] = (df['helpful_vote'] &gt;= 3).astype(int)
@@ -685,7 +685,7 @@ plt.ylabel("Number of Reviews")
 plt.title("Helpful Reviews (&gt;= 3 Helpful Votes)")</pre></div>
                 <div class="output-area">
                     <div class="output-wrapper">
-                        <div class="cell-prompt output-prompt">Out[17]:</div>
+                        <div class="cell-prompt output-prompt">Out[20]:</div>
                         <div class="output-content">
                             <div class="output-result"><pre>Text(0.5, 1.0, 'Helpful Reviews (&gt;= 3 Helpful Votes)')</pre></div>
                         </div>
@@ -700,12 +700,12 @@ plt.title("Helpful Reviews (&gt;= 3 Helpful Votes)")</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [18]:</div>
+            <div class="cell-prompt input-prompt">In [21]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>df.columns</pre></div>
                 <div class="output-area">
                     <div class="output-wrapper">
-                        <div class="cell-prompt output-prompt">Out[18]:</div>
+                        <div class="cell-prompt output-prompt">Out[21]:</div>
                         <div class="output-content">
                             <div class="output-result"><pre>Index(['rating', 'title', 'text', 'images', 'asin', 'parent_asin', 'user_id',
        'timestamp', 'helpful_vote', 'verified_purchase', 'review_length',
@@ -717,7 +717,7 @@ plt.title("Helpful Reviews (&gt;= 3 Helpful Votes)")</pre></div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [19]:</div>
+            <div class="cell-prompt input-prompt">In [22]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Relationship between time and helpful vote
 print("Pearson correlation:",
@@ -738,7 +738,7 @@ Spearman correlation: -0.061228724703562505
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [20]:</div>
+            <div class="cell-prompt input-prompt">In [23]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Relationship between review length and helpful vote
 print("Pearson correlation:",
@@ -750,7 +750,7 @@ print("Spearman correlation:",
                     <div class="output-wrapper">
                         <div class="cell-prompt output-prompt"></div>
                         <div class="output-content">
-                            <div class="output-stream">Pearson correlation: 0.1493739797977152
+                            <div class="output-stream">Pearson correlation: 0.1493739797977151
 Spearman correlation: 0.3380510421586112
 </div>
                         </div>
@@ -759,7 +759,7 @@ Spearman correlation: 0.3380510421586112
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [21]:</div>
+            <div class="cell-prompt input-prompt">In [24]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre># Relationship between review title length and helpful vote
 print("Pearson correlation:",
@@ -771,7 +771,7 @@ print("Spearman correlation:",
                     <div class="output-wrapper">
                         <div class="cell-prompt output-prompt"></div>
                         <div class="output-content">
-                            <div class="output-stream">Pearson correlation: 0.045260946012682504
+                            <div class="output-stream">Pearson correlation: 0.04526094601268247
 Spearman correlation: 0.14681746019123093
 </div>
                         </div>
@@ -780,7 +780,7 @@ Spearman correlation: 0.14681746019123093
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [22]:</div>
+            <div class="cell-prompt input-prompt">In [25]:</div>
             <div class="cell-content">
                 <div class="input-area"><pre>print(df["helpful_vote"].describe())
 
@@ -807,15 +807,511 @@ Percentage of zero votes: 74.323
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [23]:</div>
+            <div class="cell-prompt input-prompt">In [26]:</div>
             <div class="cell-content">
-                <div class="input-area"><pre># Modeling</pre></div>
+                <div class="input-area"><pre># Modeling: Logistic Regression
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score,
+    average_precision_score,
+    classification_report
+)
+
+# Use the already-preprocessed DataFrame
+df_model = df.copy()
+
+# Ensure text columns contain strings
+df_model["title"] = df_model["title"].fillna("").astype(str)
+df_model["text"] = df_model["text"].fillna("").astype(str)
+
+# Create binary image presence feature
+# 1 = review contains at least one image
+# 0 = review contains no images
+def has_images(images):
+    if isinstance(images, (list, tuple, dict)):
+        return int(len(images) &gt; 0)
+    return 0
+
+df_model["has_images"] = df_model["images"].apply(has_images)
+
+# Define input features
+X = df_model[["title", "text", "has_images"]]
+
+# Define target variable
+# 1 = at least one helpful vote
+# 0 = no helpful votes
+y = (df_model["helpful_vote"] &gt;= 1).astype(int)
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Convert review title and review text into separate TF-IDF features
+preprocessor = ColumnTransformer(
+    transformers=[
+        (
+            "title_tfidf",
+            TfidfVectorizer(
+                max_features=10000,
+                ngram_range=(1, 2),
+                min_df=5,
+                sublinear_tf=True,
+                stop_words="english"
+            ),
+            "title"
+        ),
+        (
+            "text_tfidf",
+            TfidfVectorizer(
+                max_features=50000,
+                ngram_range=(1, 2),
+                min_df=5,
+                sublinear_tf=True,
+                stop_words="english"
+            ),
+            "text"
+        ),
+        (
+            "image",
+            "passthrough",
+            ["has_images"]
+        )
+    ]
+)
+
+# Build Logistic Regression pipeline
+model = Pipeline([
+    ("preprocessor", preprocessor),
+    ("classifier", LogisticRegression(
+        class_weight="balanced",
+        max_iter=1000,
+        solver="liblinear",
+        random_state=42
+    ))
+])
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Generate predictions
+y_pred = model.predict(X_test)
+y_prob = model.predict_proba(X_test)[:, 1]
+
+# Evaluate model performance
+print("Logistic Regression Results")
+print("---------------------------")
+print(f"Accuracy:  {accuracy_score(y_test, y_pred):.4f}")
+print(f"Precision: {precision_score(y_test, y_pred, zero_division=0):.4f}")
+print(f"Recall:    {recall_score(y_test, y_pred, zero_division=0):.4f}")
+print(f"F1 Score:  {f1_score(y_test, y_pred, zero_division=0):.4f}")
+print(f"ROC-AUC:   {roc_auc_score(y_test, y_prob):.4f}")
+print(f"PR-AUC:    {average_precision_score(y_test, y_prob):.4f}")
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred, zero_division=0))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Logistic Regression Results
+---------------------------
+Accuracy:  0.7055
+Precision: 0.4426
+Recall:    0.5681
+F1 Score:  0.4976
+ROC-AUC:   0.7208
+PR-AUC:    0.5298
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.75      0.79     14865
+           1       0.44      0.57      0.50      5135
+
+    accuracy                           0.71     20000
+   macro avg       0.64      0.66      0.64     20000
+weighted avg       0.73      0.71      0.72     20000
+
+</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="cell cell-code">
-            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-prompt input-prompt">In [27]:</div>
             <div class="cell-content">
-                <div class="input-area"><pre></pre></div>
+                <div class="input-area"><pre># Modeling: DistilBERT NLP Model
+import numpy as np
+import torch
+import torch.nn as nn
+
+from torch.utils.data import TensorDataset, DataLoader
+from transformers import AutoTokenizer, AutoModel
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score,
+    average_precision_score,
+    classification_report
+)
+
+# --------------------------------------------------
+# 1. Configuration
+# --------------------------------------------------
+
+MODEL_NAME = "distilbert-base-uncased"
+MAX_LENGTH = 192
+BATCH_SIZE = 8
+EPOCHS = 3
+LEARNING_RATE = 2e-5
+
+device = torch.device(
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
+
+print("Using device:", device)
+
+# --------------------------------------------------
+# 2. Load pretrained tokenizer
+# --------------------------------------------------
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+
+# Tokenize titles and review bodies separately.
+# DistilBERT receives them as a text pair.
+
+train_encodings = tokenizer(
+    X_train["title"].astype(str).tolist(),
+    X_train["text"].astype(str).tolist(),
+    truncation=True,
+    padding="max_length",
+    max_length=MAX_LENGTH,
+    return_tensors="pt"
+)
+
+test_encodings = tokenizer(
+    X_test["title"].astype(str).tolist(),
+    X_test["text"].astype(str).tolist(),
+    truncation=True,
+    padding="max_length",
+    max_length=MAX_LENGTH,
+    return_tensors="pt"
+)
+
+# --------------------------------------------------
+# 3. Prepare image and target features
+# --------------------------------------------------
+
+train_images = torch.tensor(
+    X_train["has_images"].to_numpy(dtype=np.float32)
+).unsqueeze(1)
+
+test_images = torch.tensor(
+    X_test["has_images"].to_numpy(dtype=np.float32)
+).unsqueeze(1)
+
+train_labels = torch.tensor(
+    np.asarray(y_train, dtype=np.int64)
+)
+
+test_labels = torch.tensor(
+    np.asarray(y_test, dtype=np.int64)
+)
+
+# Create PyTorch datasets
+train_dataset = TensorDataset(
+    train_encodings["input_ids"],
+    train_encodings["attention_mask"],
+    train_images,
+    train_labels
+)
+
+test_dataset = TensorDataset(
+    test_encodings["input_ids"],
+    test_encodings["attention_mask"],
+    test_images,
+    test_labels
+)
+
+train_loader = DataLoader(
+    train_dataset,
+    batch_size=BATCH_SIZE,
+    shuffle=True
+)
+
+test_loader = DataLoader(
+    test_dataset,
+    batch_size=BATCH_SIZE,
+    shuffle=False
+)
+
+# --------------------------------------------------
+# 4. Define DistilBERT classification model
+# --------------------------------------------------
+
+class DistilBERTClassifier(nn.Module):
+
+    def __init__(self):
+        super().__init__()
+
+        self.bert = AutoModel.from_pretrained(MODEL_NAME)
+
+        hidden_size = self.bert.config.hidden_size
+
+        # Combine DistilBERT's text representation
+        # with the image presence feature.
+        self.dropout = nn.Dropout(0.2)
+
+        self.classifier = nn.Linear(
+            hidden_size + 1,
+            2
+        )
+
+    def forward(self, input_ids, attention_mask, image_presence):
+
+        outputs = self.bert(
+            input_ids=input_ids,
+            attention_mask=attention_mask
+        )
+
+        # Use the first token's representation as the
+        # representation of the title and review.
+        text_features = outputs.last_hidden_state[:, 0, :]
+
+        # Combine text and image information.
+        combined_features = torch.cat(
+            [text_features, image_presence],
+            dim=1
+        )
+
+        combined_features = self.dropout(combined_features)
+
+        logits = self.classifier(combined_features)
+
+        return logits
+
+
+model = DistilBERTClassifier().to(device)
+
+# --------------------------------------------------
+# 5. Set up training
+# --------------------------------------------------
+
+# Account for class imbalance using weighted loss.
+class_counts = np.bincount(np.asarray(y_train, dtype=np.int64))
+
+class_weights = len(y_train) / (
+    2 * class_counts
+)
+
+class_weights = torch.tensor(
+    class_weights,
+    dtype=torch.float32
+).to(device)
+
+criterion = nn.CrossEntropyLoss(weight=class_weights)
+
+optimizer = torch.optim.AdamW(
+    model.parameters(),
+    lr=LEARNING_RATE
+)
+
+# --------------------------------------------------
+# 6. Train the model
+# --------------------------------------------------
+
+for epoch in range(EPOCHS):
+
+    model.train()
+    total_loss = 0
+
+    for input_ids, attention_mask, images, labels in train_loader:
+
+        input_ids = input_ids.to(device)
+        attention_mask = attention_mask.to(device)
+        images = images.to(device)
+        labels = labels.to(device)
+
+        optimizer.zero_grad()
+
+        logits = model(
+            input_ids,
+            attention_mask,
+            images
+        )
+
+        loss = criterion(logits, labels)
+
+        loss.backward()
+
+        torch.nn.utils.clip_grad_norm_(
+            model.parameters(),
+            max_norm=1.0
+        )
+
+        optimizer.step()
+
+        total_loss += loss.item()
+
+    average_loss = total_loss / len(train_loader)
+
+    print(
+        f"Epoch {epoch + 1}/{EPOCHS} "
+        f"- Training Loss: {average_loss:.4f}"
+    )
+
+# --------------------------------------------------
+# 7. Evaluate the model
+# --------------------------------------------------
+
+model.eval()
+
+all_predictions = []
+all_probabilities = []
+all_labels = []
+
+with torch.no_grad():
+
+    for input_ids, attention_mask, images, labels in test_loader:
+
+        input_ids = input_ids.to(device)
+        attention_mask = attention_mask.to(device)
+        images = images.to(device)
+
+        logits = model(
+            input_ids,
+            attention_mask,
+            images
+        )
+
+        probabilities = torch.softmax(logits, dim=1)
+
+        predictions = torch.argmax(
+            probabilities,
+            dim=1
+        )
+
+        all_predictions.extend(predictions.cpu().numpy())
+        all_probabilities.extend(
+            probabilities[:, 1].cpu().numpy()
+        )
+        all_labels.extend(labels.numpy())
+
+y_pred_nlp = np.array(all_predictions)
+y_prob_nlp = np.array(all_probabilities)
+y_true_nlp = np.array(all_labels)
+
+# --------------------------------------------------
+# 8. Print evaluation metrics
+# --------------------------------------------------
+
+print("\nDistilBERT Results")
+print("---------------------------")
+
+print(f"Accuracy:  {accuracy_score(y_true_nlp, y_pred_nlp):.4f}")
+print(f"Precision: {precision_score(y_true_nlp, y_pred_nlp, zero_division=0):.4f}")
+print(f"Recall:    {recall_score(y_true_nlp, y_pred_nlp, zero_division=0):.4f}")
+print(f"F1 Score:  {f1_score(y_true_nlp, y_pred_nlp, zero_division=0):.4f}")
+print(f"ROC-AUC:   {roc_auc_score(y_true_nlp, y_prob_nlp):.4f}")
+print(f"PR-AUC:    {average_precision_score(y_true_nlp, y_prob_nlp):.4f}")
+
+print("\nClassification Report:")
+print(
+    classification_report(
+        y_true_nlp,
+        y_pred_nlp,
+        zero_division=0
+    )
+)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">c:\Users\joeym\AppData\Local\Programs\Python\Python314\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Using device: cuda
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+c:\Users\joeym\AppData\Local\Programs\Python\Python314\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\joeym\.cache\huggingface\hub\models--distilbert-base-uncased. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+c:\Users\joeym\AppData\Local\Programs\Python\Python314\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\joeym\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights: 100%|██████████| 100/100 [00:00&lt;00:00, 7908.11it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 1/3 - Training Loss: 0.6083
+Epoch 2/3 - Training Loss: 0.5838
+Epoch 3/3 - Training Loss: 0.5401
+
+DistilBERT Results
+---------------------------
+Accuracy:  0.7324
+Precision: 0.4797
+Recall:    0.4993
+F1 Score:  0.4893
+ROC-AUC:   0.7250
+PR-AUC:    0.5294
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.82      0.81      0.82     14865
+           1       0.48      0.50      0.49      5135
+
+    accuracy                           0.73     20000
+   macro avg       0.65      0.66      0.65     20000
+weighted avg       0.74      0.73      0.73     20000
+
+</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
